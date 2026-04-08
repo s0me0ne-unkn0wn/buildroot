@@ -6,9 +6,17 @@
 ifeq ($(BR2_riscv),y)
 
 ifeq ($(BR2_RISCV_64),y)
+ifeq ($(BR2_RISCV_ISA_RVE),y)
+GCC_TARGET_ARCH := rv64e
+else
 GCC_TARGET_ARCH := rv64i
+endif
+else
+ifeq ($(BR2_RISCV_ISA_RVE),y)
+GCC_TARGET_ARCH := rv32e
 else
 GCC_TARGET_ARCH := rv32i
+endif
 endif
 
 ifeq ($(BR2_RISCV_ISA_RVM),y)

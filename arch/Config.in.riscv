@@ -25,6 +25,12 @@ comment "Instruction Set Extensions"
 config BR2_RISCV_ISA_RVI
 	bool "Base Integer (I)"
 
+config BR2_RISCV_ISA_RVE
+	bool "Embedded (E) - reduced register file (16 GPRs)"
+	help
+	  Enable the RISC-V E extension which reduces the register
+	  file from 32 to 16 general-purpose registers (x0-x15).
+
 config BR2_RISCV_ISA_RVM
 	bool "Integer Multiplication and Division (M)"
 
@@ -94,6 +100,10 @@ config BR2_RISCV_ABI_ILP32D
 	bool "ilp32d"
 	depends on !BR2_ARCH_IS_64 && BR2_RISCV_ISA_RVD
 
+config BR2_RISCV_ABI_LP64E
+	bool "lp64e"
+	depends on BR2_ARCH_IS_64 && BR2_RISCV_ISA_RVE
+
 config BR2_RISCV_ABI_LP64
 	bool "lp64"
 	depends on BR2_ARCH_IS_64
@@ -119,6 +129,7 @@ config BR2_ENDIAN
 	default "LITTLE"
 
 config BR2_GCC_TARGET_ABI
+	default "lp64e" if BR2_RISCV_ABI_LP64E
 	default "ilp32" if BR2_RISCV_ABI_ILP32
 	default "ilp32f" if BR2_RISCV_ABI_ILP32F
 	default "ilp32d" if BR2_RISCV_ABI_ILP32D
